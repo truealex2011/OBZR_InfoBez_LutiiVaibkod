@@ -1,0 +1,570 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Цифровая безопасность</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: длинная страница по слайдам презентации. Светлые секции чередуются с тёмным «терминалом» с памяткой. Внизу опрос. */
+:root {
+  --bg: #f2faf5;
+  --surface: #ffffff;
+  --ink: #0b1f14;
+  --muted: #476052;
+  --accent: #08863a;
+  --accent-ink: #ffffff;
+  --line: #b3d9c1;
+  --bad: #b3261e;
+  --term-bg: #050d08;
+  --term-fg: #d8f5e2;
+  --term-accent: #3dff7a;
+  --term-line: #1b4d31;
+  --font-display: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #040b06; --surface: #09160d; --ink: #dcf5e5; --muted: #8fb09c;
+    --accent: #34e873; --accent-ink: #03140a; --line: #1a4a2d; --bad: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #040b06; --surface: #09160d; --ink: #dcf5e5; --muted: #8fb09c;
+  --accent: #34e873; --accent-ink: #03140a; --line: #1a4a2d; --bad: #ff8a80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.lead { max-width: 65ch; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.4rem; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: .95rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.brand::before { content: "> "; }
+.nav { display: flex; gap: 1.1rem; margin-left: auto; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { font-size: .9rem; color: var(--muted); text-decoration: none; white-space: nowrap; padding-block: .5rem; }
+.nav a:hover { color: var(--accent); }
+.nav a.cta { color: var(--accent-ink); background: var(--accent); padding: .35rem .8rem; font-weight: 600; font-family: var(--font-display); font-size: .82rem; align-self: center; }
+.nav a.cta:hover { color: var(--accent-ink); filter: brightness(1.08); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 4rem); }
+#rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -.02em; }
+.hero h1 span { color: var(--accent); }
+.hero .lead { margin-top: 1.25rem; color: var(--muted); font-size: 1.15rem; }
+.stat { margin-top: 1.75rem; display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; }
+.stat b { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .95rem; }
+.btns { margin-top: 1.75rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+.btn { font-family: var(--font-display); font-weight: 700; font-size: .92rem; padding: .75rem 1.2rem; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); text-decoration: none; cursor: pointer; display: inline-block; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* dashed frame, как на слайдах */
+.frame { border: 2px dashed var(--accent); padding: 8px; background: var(--surface); }
+.frame img { display: block; width: 100%; height: auto; }
+.frame.light img { background: #fff; }
+.cap { font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+
+.kicker { font-family: var(--font-display); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+.kicker::before { content: "// "; }
+.sec-head { margin-bottom: 2rem; display: grid; gap: .7rem; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.split.flip .frame { order: 2; }
+.split > * { min-width: 0; }
+.split + .split { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.stack { display: grid; gap: 1rem; }
+.def { border-left: 4px solid var(--accent); padding: .2rem 0 .2rem 1rem; font-size: 1.15rem; }
+
+/* threats */
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
+.card { grid-column: span 2; display: grid; gap: .8rem; align-content: start; min-width: 0; }
+.card.wide { grid-column: span 3; }
+.card p { color: var(--muted); font-size: .98rem; }
+.card .frame img { aspect-ratio: 5 / 2; object-fit: cover; }
+.card.wide .frame img { aspect-ratio: 4.3 / 1; }
+
+.signs { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.signs li { padding: .6rem .9rem; background: var(--surface); border: 1px solid var(--line); }
+.signs li b { font-family: var(--font-display); color: var(--accent); margin-right: .4rem; }
+.callout { padding: .9rem 1.1rem; border: 1px solid var(--accent); background: var(--surface); }
+
+.laws { list-style: none; padding: 0; margin: .25rem 0 0; display: grid; gap: .5rem; }
+.laws li { display: grid; grid-template-columns: 9.5rem 1fr; gap: .8rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.laws b { font-family: var(--font-display); color: var(--accent); font-size: .9rem; }
+
+/* terminal rules */
+.term { background: var(--term-bg); color: var(--term-fg); border-block: 1px solid var(--term-line); }
+.term h2 { color: var(--term-accent); }
+.term .kicker { color: var(--term-accent); }
+.rules { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0; counter-reset: r; }
+.rules li { display: grid; grid-template-columns: 3.2rem 1fr; gap: .5rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--term-line); font-size: 1.1rem; }
+.rules li::before { counter-increment: r; content: "0" counter(r); font-family: var(--font-display); font-weight: 700; color: var(--term-accent); }
+.rules b { color: #fff; font-weight: 600; }
+.closing { margin-top: 1.75rem; color: #a5c9b3; max-width: 65ch; }
+
+/* survey */
+.poll { background: var(--surface); border: 2px solid var(--accent); padding: clamp(1.1rem, 3vw, 2rem); max-width: 760px; }
+.prog { display: flex; gap: 4px; margin-bottom: 1.5rem; }
+.prog i { flex: 1; height: 6px; background: var(--line); }
+.prog i.done { background: var(--accent); }
+.prog i.cur { background: var(--accent); opacity: .5; }
+.qmeta { font-family: var(--font-display); font-size: .8rem; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.q { font-family: var(--font-display); font-size: clamp(1.1rem, 2.8vw, 1.35rem); font-weight: 700; margin: .5rem 0 1.25rem; line-height: 1.35; }
+.opts { display: grid; gap: .6rem; }
+.opt { text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); padding: .8rem 1rem; cursor: pointer; display: flex; gap: .8rem; align-items: baseline; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .mk { font-family: var(--font-display); color: var(--accent); flex: none; }
+.opt[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid var(--accent); background: var(--surface); }
+.opt.right { border-color: var(--accent); outline: 2px solid var(--accent); }
+.opt.wrong { border-color: var(--bad); outline: 2px solid var(--bad); }
+.opt:disabled { cursor: default; }
+.explain { margin-top: 1.1rem; padding: .9rem 1rem; border-left: 4px solid var(--accent); background: var(--bg); }
+.explain.bad { border-left-color: var(--bad); }
+.explain b { font-family: var(--font-display); }
+.pollnav { margin-top: 1.5rem; display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+.intro-poll { display: grid; gap: 1rem; }
+.note { font-size: .88rem; color: var(--muted); }
+
+.score { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; margin-bottom: 1.5rem; }
+.ring { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); }
+.ring span { width: 76px; height: 76px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; }
+.tips { margin: .5rem 0 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.res-title { margin: 2rem 0 .3rem; }
+.rq { margin-top: 1.5rem; }
+.rq h3 { font-size: .98rem; margin-bottom: .6rem; line-height: 1.4; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 3.2rem; gap: .2rem .8rem; margin-bottom: .55rem; font-size: .95rem; align-items: center; }
+.bar .lbl { grid-column: 1 / -1; display: flex; gap: .4rem; }
+.bar .lbl.mine::after { content: "← ваш ответ"; color: var(--accent); font-size: .8rem; font-family: var(--font-display); white-space: nowrap; }
+.bar .track { height: 12px; background: var(--line); }
+.bar .fill { height: 100%; background: var(--accent); width: 0; transition: width .5s ease; }
+.bar .pct { font-family: var(--font-display); font-size: .85rem; text-align: right; font-variant-numeric: tabular-nums; }
+.bar.ok .lbl::before { content: "✓"; color: var(--accent); font-weight: 700; }
+
+footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 820px) {
+  .hero .wrap, .split { grid-template-columns: 1fr; }
+  .split.flip .frame { order: 0; }
+  .card, .card.wide { grid-column: 1 / -1; }
+  .nav a:not(.cta) { display: none; }
+  .laws li { grid-template-columns: 1fr; gap: .1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar .fill { transition: none; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">cyber_safety</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#intro">Что это</a>
+      <a href="#threats">Угрозы</a>
+      <a href="#accounts">Аккаунты</a>
+      <a href="#devices">Устройства</a>
+      <a href="#law">Закон и ИИ</a>
+      <a href="#rules">Памятка</a>
+      <a class="cta" href="#survey">Опрос</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Когда данные <span>уходят в сеть</span></h1>
+      <p class="lead">Каждый день мы оставляем в интернете свои данные: регистрируемся в соцсетях, играх и магазинах. Кажется, что всё это надёжно защищено. Но так бывает не всегда.</p>
+      <div class="stat"><b>3 000 000 000</b><span>аккаунтов Yahoo пострадали при взломе в 2013 году</span></div>
+      <div class="btns">
+        <a class="btn" href="#intro">Начать</a>
+        <a class="btn ghost" href="#survey">Пройти опрос</a>
+      </div>
+    </div>
+    <div class="frame"><img src="img/p1.jpg" alt="Логотип Yahoo на фоне цифрового кода и фигуры хакера" width="1000" height="598"></div>
+  </div>
+</div>
+
+<section id="intro">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <div class="kicker">Пример</div>
+        <h2>Утечка Yahoo</h2>
+        <p>В 2013 году хакеры взломали Yahoo, одну из крупнейших почтовых служб США, что-то вроде нашей Яндекс Почты. Позже компания признала, что пострадали все три миллиарда аккаунтов: утекли имена, адреса почты, номера телефонов и пароли.</p>
+        <p class="def"><b>Цифровая безопасность</b> — это защита информации, устройств и аккаунтов от кражи, повреждения и несанкционированного доступа.</p>
+      </div>
+      <div class="frame light"><img src="img/p2.jpg" alt="Иллюстрация: щит с замком и люди с устройствами" width="1000" height="889" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="threats" style="background: var(--surface); border-block: 1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Угрозы</div>
+      <h2>Что и кто нам угрожает</h2>
+      <p class="lead muted">От чего нужно защищаться: пять главных угроз.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="frame"><img src="img/p3.jpg" alt="Красный череп среди зелёного кода" width="1000" height="396" loading="lazy"></div>
+        <h3>Вирусы</h3>
+        <p>Вредные программы. Попадают на телефон или компьютер, например вместе со скачанной игрой, и могут красть данные, портить файлы или блокировать устройство. Некоторые вирусы требуют деньги за разблокировку.</p>
+      </article>
+      <article class="card">
+        <div class="frame"><img src="img/p4.jpg" alt="Клавиатура с надписью Phishing и рыболовными крючками" width="960" height="366" loading="lazy"></div>
+        <h3>Фишинг</h3>
+        <p>Обман с помощью поддельных писем, сообщений и сайтов. Они выглядят как настоящие, например как сайт банка или соцсети. Человек вводит там пароль, и он попадает к мошенникам.</p>
+      </article>
+      <article class="card">
+        <div class="frame"><img src="img/p5.jpg" alt="Водопроводный кран, из которого льются цифры" width="960" height="378" loading="lazy"></div>
+        <h3>Утечки данных</h3>
+        <p>Базы с данными пользователей попадают в открытый доступ или на продажу. Как случилось с Yahoo: человек ничего не сделал неправильно, но его данные всё равно украли.</p>
+      </article>
+      <article class="card wide">
+        <div class="frame"><img src="img/p6.jpg" alt="Рука со смартфоном и зелёным кодом" width="1000" height="253" loading="lazy"></div>
+        <h3>Мошенничество</h3>
+        <p>Звонки и сообщения от «банка», «полиции» или «знакомого». Цель — запугать или поторопить человека, чтобы он сам отдал деньги или код из СМС.</p>
+      </article>
+      <article class="card wide">
+        <div class="frame"><img src="img/p7.jpg" alt="Рука в перчатке тянется к банковской карте из экрана ноутбука" width="1000" height="216" loading="lazy"></div>
+        <h3>Кто и зачем атакует</h3>
+        <p>Мошенники и преступные группы, а цель почти всегда одна: деньги. Данные продают, с аккаунтов выманивают деньги, за разблокировку требуют выкуп. Чаще всего взламывают не технику, а самого человека: его обманывают, а не подбирают пароль.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="accounts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Защита</div>
+      <h2>Защита аккаунтов</h2>
+    </div>
+    <div class="split">
+      <div class="frame light"><img src="img/p8.jpg" alt="Иллюстрация: код подтверждения на телефоне и форма входа" width="1000" height="701" loading="lazy"></div>
+      <div class="stack">
+        <h3>Пароли и двухфакторная аутентификация</h3>
+        <p>Пароль должен быть длинным, <b>от 12 символов</b>, и разным для каждого сервиса. Если везде один пароль, то при взломе одного сайта хакеры получат доступ ко всем остальным. Запоминать много паролей помогает менеджер паролей.</p>
+        <p class="callout"><b>Двухфакторная аутентификация</b> — второй шаг при входе, например код из приложения. Даже если пароль украдут, без этого кода в аккаунт не зайти.</p>
+      </div>
+    </div>
+    <div class="split flip">
+      <div class="frame"><img src="img/p9.jpg" alt="Испуганный человек за ноутбуком и злоумышленник в капюшоне" width="1000" height="563" loading="lazy"></div>
+      <div class="stack">
+        <h3>Как распознать мошенников</h3>
+        <ul class="signs">
+          <li><b>1</b>На вас давят и торопят: «счёт заблокирован, действуйте срочно».</li>
+          <li><b>2</b>Адрес отправителя или сайта выглядит странно.</li>
+          <li><b>3</b>Просят назвать код из СМС или пароль.</li>
+        </ul>
+        <p>Настоящие банки и сервисы никогда этого не просят. Если сомневаетесь, прервите разговор и сами позвоните по официальному номеру.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="devices" style="background: var(--surface); border-block: 1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Защита</div>
+      <h2>Защита устройств и сети</h2>
+    </div>
+    <div class="split">
+      <div class="frame"><img src="img/p10.jpg" alt="Зелёный щит с галочкой над цифровой схемой" width="491" height="360" loading="lazy"></div>
+      <div class="stack">
+        <h3>Антивирус, обновления и копии</h3>
+        <p><b>Антивирус</b> находит и удаляет вредные программы.</p>
+        <p><b>Обновления</b> важны: в них разработчики закрывают найденные дыры, через которые вирусы могут проникнуть. Лучше включить автоматическое обновление.</p>
+        <p><b>Копии.</b> Важные файлы стоит копировать в облако или на флешку. Тогда даже если телефон сломается или заразится вирусом, фото и документы не пропадут.</p>
+      </div>
+    </div>
+    <div class="split flip">
+      <div class="frame"><img src="img/p11.jpg" alt="Замочная скважина внутри щита из двоичного кода" width="1000" height="731" loading="lazy"></div>
+      <div class="stack">
+        <h3>Безопасный интернет</h3>
+        <p>Бесплатный Wi-Fi в кафе или на вокзале небезопасен: к такой сети подключаются все подряд, и мошенник может подсмотреть, что вы там делаете. В общественной сети не заходите в банк и не вводите пароли. Если очень нужно, используйте <b>VPN</b> — программу, которая прячет ваши данные от посторонних.</p>
+        <p class="callout">Перед вводом данных на сайте смотрите на адрес. Он должен начинаться с <b>https</b> и показывать значок замка. Это значит, что соединение защищено.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="law">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Закон и новые угрозы</div>
+      <h2>Ответственность, ИИ и дипфейки</h2>
+      <p class="lead muted">Цифровая безопасность держится ещё и на законах, и на понимании новых угроз.</p>
+    </div>
+    <div class="split">
+      <div class="frame light"><img src="img/p12.jpg" alt="Судейский молоток и фигура Фемиды на фоне щита с замком" width="992" height="1000" loading="lazy"></div>
+      <div class="stack">
+        <h3>Ответственность по закону</h3>
+        <p>Закон о персональных данных обязывает компании хранить данные людей безопасно, а за нарушения их штрафуют. Есть и уголовная ответственность.</p>
+        <ul class="laws">
+          <li><b>152-ФЗ</b><span>О персональных данных: компании должны хранить данные безопасно.</span></li>
+          <li><b>Ст. 272 УК РФ</b><span>Взлом чужого аккаунта или компьютера.</span></li>
+          <li><b>Ст. 273 УК РФ</b><span>Создание и распространение вирусов.</span></li>
+          <li><b>Ст. 159.6 УК РФ</b><span>Кража денег через интернет.</span></li>
+        </ul>
+        <p class="callout">Это касается и школьников со студентами: «я просто пошутил» не освобождает от наказания.</p>
+      </div>
+    </div>
+    <div class="split flip">
+      <div class="frame light"><img src="img/p13.jpg" alt="Лупа с надписью Deepfake над ноутбуком" width="1000" height="786" loading="lazy"></div>
+      <div class="stack">
+        <h3>ИИ и дипфейки</h3>
+        <p>Нейросети научились подделывать голос и видео. Мошенник может позвонить голосом вашего родственника или начальника и попросить денег.</p>
+        <p class="callout">Если просят перевести деньги, перепроверьте это другим способом: например, перезвоните человеку сами.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="term">
+  <div class="wrap">
+    <div class="kicker">Памятка</div>
+    <h2>7 правил цифровой гигиены</h2>
+    <ol class="rules">
+      <li><span><b>Свой пароль для каждого сервиса</b>, длинный, от 12 символов.</span></li>
+      <li><span><b>Включить двухфакторную аутентификацию</b> везде, где она есть.</span></li>
+      <li><span><b>Никому не называть коды из СМС и пароли</b>, даже если просит «банк» или «полиция».</span></li>
+      <li><span><b>Не переходить по подозрительным ссылкам</b> и не открывать файлы от незнакомцев.</span></li>
+      <li><span><b>Обновлять телефон и приложения</b> и пользоваться антивирусом.</span></li>
+      <li><span><b>Копировать важные файлы</b> в облако или на флешку.</span></li>
+      <li><span><b>В общественном Wi-Fi не вводить пароли</b> и не заходить в банк без VPN.</span></li>
+    </ol>
+    <p class="closing">Цифровая безопасность не требует сложной техники. Достаточно привычек: немного внимания и осторожности защитят ваши данные и деньги.</p>
+  </div>
+</section>
+
+<section id="survey">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Опрос</div>
+      <h2>Проверьте свою цифровую гигиену</h2>
+      <p class="lead muted">Семь коротких вопросов по теме презентации: про ваши привычки и пара вопросов на знания. В конце вы увидите свой результат и ответы всей аудитории.</p>
+    </div>
+    <div class="poll" id="poll" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Когда данные уходят в сеть. Цифровая безопасность. Ответы в опросе анонимны: имена не сохраняются.</div>
+</footer>
+
+<script>
+(function () {
+  /* ---------- digital rain (decorative) ---------- */
+  var cv = document.getElementById('rain');
+  if (cv && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var ctx = cv.getContext('2d'), cols = [], fs = 16, raf = 0;
+    var color = function () { return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#08863a'; };
+    var size = function () {
+      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      cols = []; for (var i = 0; i < Math.ceil(r.width / fs); i++) cols.push(Math.random() * r.height / fs);
+    };
+    var last = 0;
+    var draw = function (t) {
+      raf = requestAnimationFrame(draw);
+      if (t - last < 90) return; last = t;
+      var r = cv.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      ctx.fillStyle = color(); ctx.font = fs + 'px JetBrains Mono, monospace';
+      for (var i = 0; i < cols.length; i++) {
+        for (var k = 0; k < 6; k++) {
+          ctx.globalAlpha = 1 - k / 6;
+          ctx.fillText(Math.random() < .5 ? '0' : '1', i * fs, (cols[i] - k) * fs);
+        }
+        cols[i] += 1; if (cols[i] * fs > r.height + 120 && Math.random() > .96) cols[i] = 0;
+      }
+      ctx.globalAlpha = 1;
+    };
+    size(); window.addEventListener('resize', size);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(draw); });
+    raf = requestAnimationFrame(draw);
+  }
+
+  /* ---------- survey ---------- */
+  var Q = [
+    { t: 'habit', rule: 1, q: 'Как вы выбираете пароли?', o: ['Один и тот же везде', 'Несколько, но они повторяются', 'Разные для важных сервисов', 'Свой длинный пароль для каждого сервиса'], g: [0, 1, 2, 3], tip: 'Правило 1: свой пароль для каждого сервиса, от 12 символов. Поможет менеджер паролей.' },
+    { t: 'habit', rule: 2, q: 'Включена ли у вас двухфакторная аутентификация?', o: ['Да, везде, где есть', 'В одном-двух сервисах', 'Нет', 'Не знал(а), что это такое'], g: [3, 1, 0, 0], tip: 'Правило 2: включите второй шаг входа (код из приложения) хотя бы в почте и соцсетях.' },
+    { t: 'quiz', rule: 3, q: 'Вам звонят «из банка» и просят назвать код из СМС. Что делать?', o: ['Назвать код: вдруг правда что-то случилось', 'Назвать только часть цифр', 'Прервать разговор и самому позвонить по официальному номеру', 'Попросить перезвонить позже'], c: 2, why: 'Настоящие банки и сервисы никогда не просят код из СМС. Если сомневаетесь, прервите разговор и сами позвоните по официальному номеру.' },
+    { t: 'habit', rule: 7, q: 'Заходите ли вы в банк или вводите пароли в бесплатном Wi-Fi?', o: ['Да, постоянно', 'Иногда', 'Только с VPN', 'Никогда'], g: [0, 1, 2, 3], tip: 'Правило 7: в общественном Wi-Fi не вводите пароли и не заходите в банк без VPN.' },
+    { t: 'habit', rule: 6, q: 'Делаете ли вы копии важных файлов?', o: ['Да, в облако или на флешку', 'Иногда', 'Нет, всё хранится на одном устройстве'], g: [3, 1, 0], tip: 'Правило 6: копируйте важные файлы в облако или на флешку, чтобы они пережили поломку или вирус.' },
+    { t: 'quiz', rule: 0, q: 'Школьник взломал аккаунт одноклассника «просто пошутить». Что ему может грозить?', o: ['Ничего: это же шутка', 'Только замечание от учителя', 'Уголовная ответственность по статье 272 УК РФ', 'Наказание бывает, только если украли деньги'], c: 2, why: 'Статья 272 УК РФ касается взлома чужого аккаунта или компьютера, в том числе школьниками и студентами. «Я просто пошутил» не освобождает от наказания.' },
+    { t: 'opinion', rule: 0, q: 'Какая угроза кажется вам самой опасной?', o: ['Вирусы', 'Фишинг', 'Утечки данных', 'Мошенники по телефону', 'Дипфейки и подделка голоса'] }
+  ];
+  var LABEL = { habit: 'Ваши привычки', quiz: 'Проверка знаний', opinion: 'Ваше мнение' };
+  var root = document.getElementById('poll');
+  var db = null, myId = null, unsub = null, all = null, dbState = 'wait';
+  var state = { step: -1, ans: [], mine: null, showRes: false };
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function clear() { while (root.firstChild) root.removeChild(root.firstChild); }
+
+  function tally() {
+    var res = Q.map(function (q) { return q.o.map(function () { return 0; }); }), n = 0;
+    (all || []).forEach(function (a) {
+      if (!Array.isArray(a)) return; n++;
+      a.forEach(function (v, i) { if (res[i] && typeof v === 'number' && res[i][v] !== undefined) res[i][v]++; });
+    });
+    return { res: res, n: n };
+  }
+
+  function viewStart() {
+    clear();
+    var w = el('div', 'intro-poll');
+    w.appendChild(el('p', null, 'Вопросов: ' + Q.length + '. Займёт около двух минут. Правильных ответов нет в вопросах про привычки: отвечайте как есть.'));
+    var b = el('div', 'pollnav');
+    var go = el('button', 'btn', state.mine ? 'Пройти ещё раз' : 'Начать опрос');
+    go.onclick = function () { state.step = 0; state.ans = []; state.showRes = false; render(); };
+    b.appendChild(go);
+    if (state.mine) { var r = el('button', 'btn ghost', 'Мой результат'); r.onclick = function () { state.ans = state.mine; render(true); }; b.appendChild(r); }
+    var sr = el('button', 'btn ghost', 'Только результаты'); sr.onclick = function () { state.showRes = true; render(); };
+    b.appendChild(sr);
+    w.appendChild(b);
+    if (dbState === 'none') w.appendChild(el('p', 'note', 'Общие результаты сейчас недоступны: войдите в аккаунт Claude, чтобы ваш ответ попал в общую статистику.'));
+    root.appendChild(w);
+  }
+
+  function viewQuestion() {
+    clear();
+    var i = state.step, q = Q[i], picked = null, locked = false;
+    var prog = el('div', 'prog'); Q.forEach(function (_, k) { prog.appendChild(el('i', k < i ? 'done' : k === i ? 'cur' : '')); }); root.appendChild(prog);
+    root.appendChild(el('div', 'qmeta', 'Вопрос ' + (i + 1) + ' из ' + Q.length + ' · ' + LABEL[q.t]));
+    root.appendChild(el('div', 'q', q.q));
+    var opts = el('div', 'opts'), btns = [];
+    var fb = el('div'); var nav = el('div', 'pollnav');
+    var next = el('button', 'btn', i === Q.length - 1 ? 'Завершить' : 'Дальше'); next.disabled = true;
+    q.o.forEach(function (txt, k) {
+      var b = el('button', 'opt'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.appendChild(el('span', 'mk', String.fromCharCode(65 + k))); b.appendChild(el('span', null, txt));
+      b.onclick = function () {
+        if (locked) return; picked = k;
+        btns.forEach(function (x, j) { x.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+        next.disabled = false;
+        if (q.t === 'quiz') {
+          locked = true; btns.forEach(function (x, j) { x.disabled = true; if (j === q.c) x.classList.add('right'); else if (j === k) x.classList.add('wrong'); });
+          while (fb.firstChild) fb.removeChild(fb.firstChild);
+          var ok = k === q.c, ex = el('div', 'explain' + (ok ? '' : ' bad'));
+          ex.appendChild(el('b', null, ok ? 'Верно. ' : 'Не совсем. ')); ex.appendChild(document.createTextNode(q.why)); fb.appendChild(ex);
+        }
+      };
+      btns.push(b); opts.appendChild(b);
+    });
+    root.appendChild(opts); root.appendChild(fb);
+    next.onclick = function () { state.ans[i] = picked; if (i === Q.length - 1) finish(); else { state.step = i + 1; render(); } };
+    nav.appendChild(next); root.appendChild(nav);
+    if (i > 0) { var back = el('button', 'btn ghost', 'Назад'); back.onclick = function () { state.step = i - 1; render(); }; nav.insertBefore(back, next); }
+  }
+
+  function finish() {
+    state.mine = state.ans.slice(); state.step = Q.length;
+    if (db && myId) {
+      db.doc('votes/' + myId).set({ a: state.mine, t: Date.now() }).catch(function () { dbState = 'err'; render(true); });
+    }
+    render(true);
+  }
+
+  function bars(parent, q, qi, data, mine) {
+    var counts = data.res[qi], tot = counts.reduce(function (a, b) { return a + b; }, 0);
+    var box = el('div', 'rq'); box.appendChild(el('h3', null, (qi + 1) + '. ' + q.q));
+    q.o.forEach(function (txt, k) {
+      var pct = tot ? Math.round(counts[k] / tot * 100) : 0;
+      var row = el('div', 'bar' + (q.t === 'quiz' && q.c === k ? ' ok' : ''));
+      var lbl = el('div', 'lbl' + (mine && mine[qi] === k ? ' mine' : '')); lbl.appendChild(el('span', null, txt));
+      var tr = el('div', 'track'), f = el('div', 'fill'); tr.appendChild(f);
+      row.appendChild(lbl); row.appendChild(tr); row.appendChild(el('div', 'pct', pct + '%'));
+      box.appendChild(row); requestAnimationFrame(function () { f.style.width = pct + '%'; });
+    });
+    parent.appendChild(box);
+  }
+
+  function viewResults(withScore) {
+    clear();
+    var mine = withScore ? state.mine : null;
+    if (mine) {
+      var hyg = 0, hmax = 0, qc = 0, qn = 0, tips = [];
+      Q.forEach(function (q, i) {
+        if (q.t === 'habit') { hmax += 3; hyg += q.g[mine[i]]; if (q.g[mine[i]] <= 1) tips.push(q.tip); }
+        if (q.t === 'quiz') { qn++; if (mine[i] === q.c) qc++; }
+      });
+      var p = Math.round(hyg / hmax * 100);
+      var sc = el('div', 'score'), ring = el('div', 'ring'); ring.style.setProperty('--p', p);
+      ring.appendChild(el('span', null, p + '%')); sc.appendChild(ring);
+      var tx = el('div'); tx.appendChild(el('h3', null, 'Ваша цифровая гигиена'));
+      tx.appendChild(el('p', null, 'Привычки: ' + p + '%. Правильных ответов на вопросы по знаниям: ' + qc + ' из ' + qn + '.')); sc.appendChild(tx); root.appendChild(sc);
+      if (tips.length) { root.appendChild(el('p', null, 'Что стоит подтянуть:')); var ul = el('ul', 'tips'); tips.forEach(function (t) { ul.appendChild(el('li', null, t)); }); root.appendChild(ul); }
+      else root.appendChild(el('p', null, 'Все привычки на высоком уровне. Расскажите о правилах друзьям и родителям.'));
+    }
+    var d = tally();
+    root.appendChild(el('h3', 'res-title', 'Ответы аудитории'));
+    if (dbState === 'none' || dbState === 'err') {
+      root.appendChild(el('p', 'note', dbState === 'err' ? 'Не удалось сохранить ваш ответ. Общая статистика ниже может его не включать.' : 'Общая статистика недоступна без входа в аккаунт.'));
+    }
+    root.appendChild(el('p', 'note', d.n ? 'Всего ответов: ' + d.n : 'Пока нет ни одного ответа. Станьте первым.'));
+    if (d.n) Q.forEach(function (q, i) { bars(root, q, i, d, mine); });
+    var nav = el('div', 'pollnav');
+    var again = el('button', 'btn ghost', mine ? 'Пройти ещё раз' : 'Пройти опрос');
+    again.onclick = function () { state.step = 0; state.ans = []; state.showRes = false; render(); };
+    nav.appendChild(again); root.appendChild(nav);
+  }
+
+  function render(results) {
+    if (results || state.showRes) return viewResults(!!results && !!state.mine);
+    if (state.step < 0) return viewStart();
+    if (state.step >= Q.length) return viewResults(true);
+    viewQuestion();
+  }
+
+  render();
+
+  function keepScroll(fn) { fn(); }
+  /* live results: reuse one subscription; only repaint the results screen */
+  function onData(snap) {
+    all = snap.docs.map(function (d) { var v = d.data(); return v && v.a; });
+    var mineDoc = snap.docs.filter(function (d) { return d.id === myId; })[0];
+    if (mineDoc && !state.mine) { var v = mineDoc.data(); if (v && Array.isArray(v.a) && v.a.length === Q.length) state.mine = v.a; }
+    var onRes = state.showRes || state.step >= Q.length;
+    if (onRes || state.step < 0) render(state.step >= Q.length);
+  }
+
+  (async function () {
+    try {
+      var results = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      db = results[0]; var user = results[1];
+      if (!db || !user) { dbState = 'none'; if (state.step < 0) render(); return; }
+      myId = await user.id(); dbState = 'ok';
+      var timer = setTimeout(function () { dbState = 'none'; }, 10000);
+      unsub = db.collection('votes').onSnapshot(function (s) { clearTimeout(timer); onData(s); }, function () { clearTimeout(timer); dbState = 'err'; });
+    } catch (e) { dbState = 'none'; if (state.step < 0) render(); }
+  })();
+})();
+</script>
+
+</body></html>
